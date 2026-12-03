@@ -126,4 +126,3 @@ test("the distributed SVG decodes to the same URL with a clear four-module margi
   }
   assert.equal(decodePayload(matrix), target);
 });
-
