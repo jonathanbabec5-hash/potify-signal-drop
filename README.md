@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | A designer | [Inspect the QR component](app/SignalDropQr.tsx) | See how the printed code is generated. |
 | A developer | [Read the decoder test](tests/qr-matrix.test.mjs) | Verify the encoded destination independently. |
-| A field tester | [Explore the project tree](docs/DIRECTORY.md) | Record print size, device and destination if testing a physical card. |
+| A field tester | [Open the permanent Signal Drop 001 link](https://potify-launch-room.wile-e-coyot.chatgpt.site/r/drop001) | Record print size, device and destination if testing a physical card. |
 
 [Complete repository directory tree](docs/DIRECTORY.md)
 
@@ -36,7 +36,7 @@ The printed matrix from the Launch Room encodes the original campaign link. A re
 
 ### Verification
 
-The original QR regression test decoded the matrix to its fixed public URL. An actual printed scan on a physical device is outstanding.
+The tests decode both the component and the distributed SVG to the fixed public URL and check their four-module quiet zones. An actual printed scan on a physical device is outstanding.
 
 ```sh
 node --test tests/qr-matrix.test.mjs
@@ -44,7 +44,7 @@ node --test tests/qr-matrix.test.mjs
 
 ### Release scope
 
-A decoded QR proves the payload. Attendance, actual redirect destination and sales need separate receipts. potify-launch-room at `6aabc005854f87b5c3bc9065cbc62383e1b58f83`. Original QR component and decoder test. The portable SVG adds a four-module quiet zone. The hosted short route currently has a home redirect in source.
+A decoded QR proves the payload. Attendance, actual redirect destination and sales need separate receipts. potify-launch-room at `6aabc005854f87b5c3bc9065cbc62383e1b58f83`. Original QR component and decoder test. The portable SVG adds a four-module quiet zone. The printed URL is permanent. Its public status page links to the digital card.
 
 [Technical whitepaper](docs/WHITEPAPER.md) · [Marketing and sales plan](docs/MARKETING.md) · [Dated developer log](docs/BUILD-LOG.md)
 

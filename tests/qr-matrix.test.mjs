@@ -89,13 +89,7 @@ function readCodewords(matrix, maskPattern) {
   return bytes;
 }
 
-test("QR matrix decodes to the permanent Signal Drop status route", async () => {
-  const source = await readFile(new URL("../app/SignalDropQr.tsx", import.meta.url), "utf8");
-  const rows = [...source.matchAll(/^  "([01]{33})",$/gm)].map((match) => match[1]);
-  assert.equal(rows.length, 33);
-  assert.match(source, /const quietZone = 4;/);
-
-  const matrix = rows.map((row) => [...row].map((value) => value === "1"));
+function decodePayload(matrix) {
   const format = readFormat(matrix);
   assert.deepEqual(format, { level: 1, mask: 2 });
 
@@ -108,5 +102,28 @@ test("QR matrix decodes to the permanent Signal Drop status route", async () => 
   ).toString("utf8");
 
   assert.equal(mode, 4);
-  assert.equal(payload, target);
+  return payload;
+}
+
+test("QR component encodes the permanent Signal Drop route", async () => {
+  const source = await readFile(new URL("../app/SignalDropQr.tsx", import.meta.url), "utf8");
+  const rows = [...source.matchAll(/^  "([01]{33})",$/gm)].map(match => match[1]);
+  assert.equal(rows.length, 33);
+  assert.match(source, /const quietZone = 4;/);
+  assert.equal(decodePayload(rows.map(row => [...row].map(value => value === "1"))), target);
 });
+
+test("the distributed SVG decodes to the same URL with a clear four-module margin", async () => {
+  const svg = await readFile(new URL("../public/drop-001.svg", import.meta.url), "utf8");
+  assert.match(svg, /viewBox="0 0 41 41"/);
+  const rects = [...svg.matchAll(/<rect x="(\d+)" y="(\d+)" width="1" height="1"\/>/g)];
+  assert.ok(rects.length > 0);
+  const matrix = Array.from({length: 33}, () => Array(33).fill(false));
+  for (const [, xCoord, yCoord] of rects) {
+    const x = Number(xCoord) - 4, y = Number(yCoord) - 4;
+    assert.ok(x >= 0 && x < 33 && y >= 0 && y < 33, "quiet zone must remain clear");
+    matrix[y][x] = true;
+  }
+  assert.equal(decodePayload(matrix), target);
+});
+
